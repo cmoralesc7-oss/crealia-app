@@ -5,6 +5,7 @@ import Footer from '../components/Footer'
 import FinalCta from '../components/FinalCta'
 import { FeatureCard, PlanCard } from '../components/Card'
 import { SocialChip } from '../components/Chip'
+import VideoEmbed from '../components/VideoEmbed'
 
 const logos = ['Bloom', 'Nordic', 'Caféteca', 'Lumen', 'Verde', 'Studio9']
 
@@ -104,7 +105,11 @@ export default function Landing() {
             <Button variant="primary" className="!text-base !px-7 !py-[15px]" onClick={() => navigate('/acceso')}>
               Empezar gratis
             </Button>
-            <Button variant="secondary" className="!text-base !px-7 !py-[15px] gap-2">
+            <Button
+              variant="secondary"
+              className="!text-base !px-7 !py-[15px] gap-2"
+              onClick={() => document.getElementById('video-demo')?.scrollIntoView({ behavior: 'smooth' })}
+            >
               <span className="w-0 h-0 border-l-[9px] border-l-primary-500 border-y-[6px] border-y-transparent" />
               Ver demo
             </Button>
@@ -171,6 +176,18 @@ export default function Landing() {
               <div className="text-[11px] text-neutral-muted">generadas en 40s</div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* VIDEO DEMO */}
+      <section id="video-demo" className="max-w-[1200px] mx-auto px-10 pb-16 scroll-mt-24">
+        <div className="text-center mb-8">
+          <h2 className="font-display font-bold text-3xl md:text-[38px] tracking-tight">
+            Mira cómo funciona Crealia
+          </h2>
+        </div>
+        <div className="max-w-[860px] mx-auto">
+          <VideoEmbed />
         </div>
       </section>
 
